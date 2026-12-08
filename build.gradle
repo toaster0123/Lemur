@@ -4,12 +4,22 @@
 
 plugins {
     id 'lemur.published-library'
+    id 'org.jmonkeyengine.nativeimage' version '3.10.0-stable'
 }
 
 version='1.17.0-SNAPSHOT'
 
 ext.jmeVersion='3.5.0-stable'
 ext.slf4jVersion = '1.7.32'
+
+// Gradle 7.4 associates the class directories with the lifecycle task,
+// which also processes resources. The metadata generator only needs Java classes.
+sourceSets.main.output.classesDirs.setBuiltBy([tasks.named('compileJava')])
+
+jmeNativeImage {
+    // Styles resolves public defaults and setters on the concrete panel type.
+    targetType 'com.simsilica.lemur.Panel'
+}
 
 // Set this module's maven pom description
 publishing.publications.library(MavenPublication).pom {

@@ -52,6 +52,16 @@ standard 2D user interfaces.  This is not simply projecting flat 'windows' into 
 means that any 3D scene graph element can potentially be a user interface element.  Even 
 the layouts are setup to manage fully 3D components.
 
+## Building Lemur
+
+Run `./gradlew jar validateNativeImageMetadata` with JDK 17. Lemur still
+targets Java 8. The build uses the jMonkeyEngine Native Image plugin to
+package reachability metadata for the core library, including the built-in
+styled panels and cloneable style values.
+
+Applications can still need their own reflection metadata for custom widgets
+and callbacks passed to Lemur by method name.
+
 ## Patreon
 
 If you find Lemur useful then please consider supporting me on [Patreon](https://www.patreon.com/pspeed42?ty=h)
